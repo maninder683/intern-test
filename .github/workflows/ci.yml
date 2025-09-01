@@ -1,0 +1,33 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - intern-test
+  pull_request:
+    branches:
+      - intern-test
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Echo CI Pipeline Working
+        run: echo "CI Pipeline Working"
+
+      - name: Run tests if tests folder exists
+        run: |
+          if [ -d "tests" ]; then
+            echo "Tests folder found! Running tests..."
+            if command -v pytest > /dev/null; then
+              pytest tests
+            else
+              echo "No test runner found."
+            fi
+          else
+            echo "No tests folder found. Skipping tests."
+          fi
